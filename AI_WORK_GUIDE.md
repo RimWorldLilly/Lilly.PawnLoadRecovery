@@ -26,7 +26,7 @@
 다음 옵션은 모두 기본 꺼짐이며, Scribe의 세 로딩 단계(LoadingVars, ResolvingCrossRefs, PostLoadInit)에서 해당 객체의 ExposeData 호출을 건너뛴다. Saving 단계에서는 원래 ExposeData가 실행되어, 비워진 데이터가 이후 저장에 반영된다.
 
 - BattleLog: `BattleLog.battles`를 빈 목록으로 초기화한다. `Pawn_RecordsTracker.battleActive`의 별도 참조도 null 처리하고 `battleExitTick`을 초기화한다.
-- Pawn relationships: `directRelations`, `virtualRelations`, `pregnancyApproaches`, `pawnsWithDirectRelationsWithMe`, 가족 관계 캐시를 비운다. `everSeenByPlayer`, `canGetRescuedThought`, `nextMarriageNameChange`, `hidePawnRelations`, `romanceEnableTick`은 원래 Scribe 필드 키를 유지해 계속 로드한다. `relativeInvolvedInRescueQuest`는 관계/상대 Pawn 연결이므로 로딩하지 않는다.
+- Pawn relationships: 전역 `RelationshipRecords.records` 사전과 `directRelations`, `virtualRelations`, `pregnancyApproaches`, `pawnsWithDirectRelationsWithMe`, 가족 관계 캐시를 비운다. `everSeenByPlayer`, `canGetRescuedThought`, `nextMarriageNameChange`, `hidePawnRelations`, `romanceEnableTick`은 원래 Scribe 필드 키를 유지해 계속 로드한다. `relativeInvolvedInRescueQuest`는 관계/상대 Pawn 연결이므로 로딩하지 않는다.
 - Pawn memories: `MemoryThoughtHandler.memories`와 임시 목록을 비운다. 생성자에서 전달된 `pawn` 소유자 참조는 유지한다.
 
 미로딩 중 필드가 예상 형식과 맞지 않거나 Reflection 필드를 얻을 수 없는 경우 원본 ExposeData를 실행하도록 fail-open 처리한다. 광범위한 Scribe API를 가로채거나 전체 세이브 로딩을 생략하는 패치는 추가하지 않는다.
@@ -48,5 +48,5 @@
 - 실제 RimWorld 1.7 게임 DLL과 Harmony DLL을 이용한 컴파일 및 게임 로딩 테스트가 필요하다.
 - Harmony 패치 대상과 Reflection 필드명은 RimWorldLib 1.7 참조 소스에 맞춰 작성했지만, 실행 중인 게임 어셈블리에서 확인해야 한다.
 - 미로딩 옵션을 켠 상태로 저장하면 해당 데이터는 저장 파일에서도 제거된다. 사용 전 백업을 권장한다.
-- 선택적 관계 미로딩은 가족/연인/친구/유대 관계를 제거한다. Pawn memories 미로딩은 기분 기억을 포함한 Thought_Memory를 제거한다.
+- 선택적 관계 미로딩은 Pawn의 가족/연인/친구/유대 관계와 전역 `RelationshipRecords` 기록을 제거한다. Pawn memories 미로딩은 기분 기억을 포함한 Thought_Memory를 제거한다.
 - Def 또는 텍스처 리소스 자체가 사라진 문제는 해당 리소스를 제공하는 모드를 복구해야 한다.
