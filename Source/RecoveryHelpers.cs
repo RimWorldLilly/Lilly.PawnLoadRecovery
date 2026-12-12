@@ -92,7 +92,7 @@ namespace Lilly.PawnLoadRecovery
             Scribe_Values.Look(ref tracker.canGetRescuedThought, "canGetRescuedThought", true, false);
             Scribe_Values.Look(ref tracker.nextMarriageNameChange, "nextMarriageNameChange", MarriageNameChange.NoChange, false);
             Scribe_Values.Look(ref tracker.hidePawnRelations, "hidePawnRelations", false, false);
-            Scribe_Values.Look(ref tracker.romanceEnableTick, "romanceEnableTick", 0, false);
+            // romanceEnableTick is relationship behavior state; keep the reset value.
         }
 
         internal static bool ClearPawnBattleReference(Pawn_RecordsTracker tracker)
