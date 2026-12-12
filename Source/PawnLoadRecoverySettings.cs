@@ -68,7 +68,7 @@ namespace Lilly.PawnLoadRecovery
             listing.CheckboxLabeled(
                 "Do not load Pawn relationships",
                 ref skipPawnRelationshipsOnLoad,
-                "Skips direct and virtual Pawn relations, pregnancy-approach links, and reverse relation caches.");
+                "Skips Pawn direct and virtual relations, the global RelationshipRecords archive, pregnancy-approach links, and reverse relation caches.");
             listing.CheckboxLabeled(
                 "Do not load Pawn memories",
                 ref skipPawnMemoriesOnLoad,
