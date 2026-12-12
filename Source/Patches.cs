@@ -10,11 +10,10 @@ using Verse.AI;
 namespace Lilly.PawnLoadRecovery
 {
     /// <summary>
-    /// During cross-reference resolution, suppresses only missing Pawn references
-    /// owned by Thought_Memory records. This is deliberately narrower than a global Pawn-ref fallback.
+    /// Handles only explicitly selected missing references while Scribe resolves cross references.
     /// </summary>
     [HarmonyPatch]
-    internal static class Patch_MissingPawnReferenceInThoughtMemory
+    internal static class Patch_SuppressSelectedMissingReferences
     {
         private static readonly FieldInfo ObjectsByLoadId =
             AccessTools.Field(typeof(LoadedObjectDirectory), "allObjectsByLoadID");
@@ -33,46 +32,170 @@ namespace Lilly.PawnLoadRecovery
             string loadID,
             ref object __result)
         {
-            if (PawnLoadRecoveryMod.Settings == null ||
-                !PawnLoadRecoveryMod.Settings.repairMissingSocialReferences)
+            PawnLoadRecoverySettings settings = PawnLoadRecoveryMod.Settings;
+            if (settings == null || Scribe.mode != LoadSaveMode.ResolvingCrossRefs ||
+                __originalMethod == null || !__originalMethod.IsGenericMethod)
                 return true;
 
-            if (__originalMethod == null || !__originalMethod.IsGenericMethod ||
-                __originalMethod.GetGenericArguments()[0] != typeof(Pawn))
+            Type referenceType = __originalMethod.GetGenericArguments()[0];
+            IExposable parent = Scribe.loader?.curParent;
+            if (parent == null)
                 return true;
 
-            if (!(Scribe.loader?.curParent is Thought_Memory))
-                return true;
+            bool selected = false;
 
-            if (string.IsNullOrEmpty(loadID) || loadID == "null")
+            if (referenceType == typeof(Pawn) &&
+                parent is Thought_Memory &&
+                settings.repairMissingSocialReferences)
+            {
+                selected = true;
+            }
+            else if (referenceType == typeof(Pawn) &&
+                parent.GetType().Name.StartsWith("BattleLogEntry_", StringComparison.Ordinal) &&
+                settings.ignoreMissingBattleLogPawnReferences)
+            {
+                selected = true;
+            }
+            else if (referenceType == typeof(Thing) &&
+                parent is LookTargets &&
+                settings.ignoreMissingLookTargetThingReferences)
+            {
+                selected = true;
+            }
+            else if (referenceType == typeof(Battle) &&
+                parent is Pawn_RecordsTracker &&
+                settings.skipBattleLogHistoryOnLoad)
+            {
+                // BattleLog history is being skipped, so the Pawn-side active Battle link
+                // must not try to resolve an object that was intentionally not loaded.
+                selected = true;
+            }
+
+            if (!selected || string.IsNullOrEmpty(loadID) || loadID == "null")
                 return true;
 
             IDictionary byLoadId = ObjectsByLoadId?.GetValue(__instance) as IDictionary;
-            // If the expected directory is unavailable, do not guess that a reference is missing.
-            if (byLoadId == null)
-                return true;
-            if (byLoadId.Contains(loadID))
+            // If the expected directory is unavailable, retain vanilla behavior.
+            if (byLoadId == null || byLoadId.Contains(loadID))
                 return true;
 
-            IDictionary byThingId = ThingsByThingId?.GetValue(__instance) as IDictionary;
-            if (byThingId != null)
+            if (typeof(Thing).IsAssignableFrom(referenceType))
             {
-                int thingId;
-                try
+                IDictionary byThingId = ThingsByThingId?.GetValue(__instance) as IDictionary;
+                if (byThingId != null)
                 {
-                    thingId = Thing.IDNumberFromThingID(loadID);
-                }
-                catch
-                {
-                    thingId = -1;
-                }
+                    int thingId;
+                    try
+                    {
+                        thingId = Thing.IDNumberFromThingID(loadID);
+                    }
+                    catch
+                    {
+                        thingId = -1;
+                    }
 
-                if (thingId >= 0 && byThingId.Contains(thingId))
-                    return true;
+                    if (thingId >= 0 && byThingId.Contains(thingId))
+                        return true;
+                }
             }
 
             __result = null;
             return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(BattleLog), nameof(BattleLog.ExposeData))]
+    internal static class Patch_SkipBattleHistoryOnLoad
+    {
+        private static bool Prefix(BattleLog __instance)
+        {
+            if (!RecoveryHelpers.IsLoadingPass ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.skipBattleLogHistoryOnLoad)
+                return true;
+
+            if (!RecoveryHelpers.ClearBattleHistory(__instance))
+                return true;
+
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(BattleLog), nameof(BattleLog.Add))]
+    internal static class Patch_DisableBattleLogRecording
+    {
+        private static bool Prefix()
+        {
+            return PawnLoadRecoveryMod.Settings == null ||
+                   !PawnLoadRecoveryMod.Settings.disableBattleLogRecording;
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn_RecordsTracker), nameof(Pawn_RecordsTracker.ExposeData))]
+    internal static class Patch_ClearPawnBattleReferenceWhenHistorySkipped
+    {
+        private static void Postfix(Pawn_RecordsTracker __instance)
+        {
+            if (Scribe.mode != LoadSaveMode.PostLoadInit ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.skipBattleLogHistoryOnLoad)
+                return;
+
+            RecoveryHelpers.ClearPawnBattleReference(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.ExposeData))]
+    internal static class Patch_SkipPawnRelationshipsOnLoad
+    {
+        private static bool Prefix(Pawn_RelationsTracker __instance)
+        {
+            if (!RecoveryHelpers.IsLoadingPass ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.skipPawnRelationshipsOnLoad)
+                return true;
+
+            if (!RecoveryHelpers.ClearPawnRelationships(__instance))
+                return true;
+
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(MemoryThoughtHandler), nameof(MemoryThoughtHandler.ExposeData))]
+    internal static class Patch_SkipPawnMemoriesOnLoad
+    {
+        private static bool Prefix(MemoryThoughtHandler __instance)
+        {
+            if (!RecoveryHelpers.IsLoadingPass ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.skipPawnMemoriesOnLoad)
+                return true;
+
+            if (!RecoveryHelpers.ClearPawnMemories(__instance))
+                return true;
+
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(LookTargets), nameof(LookTargets.ExposeData))]
+    internal static class Patch_RemoveInvalidLookTargets
+    {
+        private static void Postfix(LookTargets __instance)
+        {
+            if (Scribe.mode != LoadSaveMode.PostLoadInit ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.ignoreMissingLookTargetThingReferences ||
+                __instance.targets == null)
+                return;
+
+            int removed = __instance.targets.RemoveAll(target => !target.IsValid);
+            if (removed > 0)
+            {
+                Log.Warning("[Lilly Pawn Load Recovery] Removed " + removed +
+                    " invalid saved LookTarget reference(s).");
+            }
         }
     }
 
@@ -83,7 +206,8 @@ namespace Lilly.PawnLoadRecovery
         {
             if (Scribe.mode != LoadSaveMode.PostLoadInit ||
                 PawnLoadRecoveryMod.Settings == null ||
-                !PawnLoadRecoveryMod.Settings.removeInvalidSocialMemories)
+                !PawnLoadRecoveryMod.Settings.removeInvalidSocialMemories ||
+                PawnLoadRecoveryMod.Settings.skipPawnMemoriesOnLoad)
                 return;
 
             List<Thought_Memory> memories =
@@ -127,11 +251,10 @@ namespace Lilly.PawnLoadRecovery
                 return;
 
             ThinkTreeDef tree = treeField.GetValue(__instance) as ThinkTreeDef;
-            ThinkNode resolvedNode;
             bool found = false;
             try
             {
-                found = tree != null && tree.TryGetThinkNodeWithSaveKey(key, out resolvedNode);
+                found = tree != null && tree.TryGetThinkNodeWithSaveKey(key, out _);
             }
             catch (Exception ex)
             {
