@@ -1,3 +1,12 @@
+0.2.0
+- Lilly Battle Log Safety 기능 통합: BattleLogEntry_* 누락 Pawn 참조 처리 및 새 전투로그 기록 중지 옵션.
+- 선택적 전투기록 미로딩 추가. Pawn_RecordsTracker의 활성 Battle 참조도 함께 정리.
+- 선택적 Pawn 관계 미로딩 추가: 직접/가상 관계, pregnancy approach, 역방향 관계 및 가족 캐시.
+- 관계 미로딩 시 관계와 무관한 tracker 설정 값은 계속 로드하도록 분리.
+- 선택적 Pawn Thought_Memory 미로딩 추가.
+- LookTargets에서 누락 Thing 참조를 처리하고 유효하지 않은 저장 타깃 제거.
+- 옵션 설명, README 및 AI 작업 가이드 갱신.
+
 0.1.0
 - 최초 구현: 누락된 사회적 기억 상대 Pawn 참조 처리 및 유효하지 않은 사회적 기억 정리.
 - 저장 당시 think tree에 없는 Job think-node 연결 정리.
