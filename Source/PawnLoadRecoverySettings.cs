@@ -44,65 +44,29 @@ namespace Lilly.PawnLoadRecovery
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
 
-            listing.Label("Missing-reference recovery");
-            listing.CheckboxLabeled(
-                "Ignore unresolved Pawn references in BattleLogEntry records",
-                ref ignoreMissingBattleLogPawnReferences,
-                "Applies to all BattleLogEntry_* types, including entries added by other mods.");
-            listing.CheckboxLabeled(
-                "Treat missing social-memory Pawn references as null",
-                ref repairMissingSocialReferences,
-                "Only applies while loading Thought_Memory records. Other Pawn references are not changed.");
-            listing.CheckboxLabeled(
-                "Ignore missing Thing references in LookTargets",
-                ref ignoreMissingLookTargetThingReferences,
-                "Treats missing saved targets as invalid and removes invalid entries after cross-reference resolution.");
+            listing.Label("LillyPawnLoadRecovery.Section.MissingReferenceRecovery".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.IgnoreMissingBattleLogPawnReferences".Translate(), ref ignoreMissingBattleLogPawnReferences, "LillyPawnLoadRecovery.Tooltip.IgnoreMissingBattleLogPawnReferences".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.RepairMissingSocialReferences".Translate(), ref repairMissingSocialReferences, "LillyPawnLoadRecovery.Tooltip.RepairMissingSocialReferences".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.IgnoreMissingLookTargetThingReferences".Translate(), ref ignoreMissingLookTargetThingReferences, "LillyPawnLoadRecovery.Tooltip.IgnoreMissingLookTargetThingReferences".Translate());
 
             listing.Gap(8f);
-            listing.Label("Selective save-data loading");
-            listing.Label("These options discard the selected saved data from the current load. Back up the save first. The discarded data will not return when you save.");
-            listing.CheckboxLabeled(
-                "Do not load battle history",
-                ref skipBattleLogHistoryOnLoad,
-                "Skips BattleLog history and clears Pawn active-battle links. New battle logs can still be recorded unless disabled below.");
-            listing.CheckboxLabeled(
-                "Do not load Pawn relationships",
-                ref skipPawnRelationshipsOnLoad,
-                "Skips Pawn direct and virtual relations, the global RelationshipRecords archive, pregnancy-approach links, and reverse relation caches.");
-            listing.CheckboxLabeled(
-                "Do not load Pawn memories",
-                ref skipPawnMemoriesOnLoad,
-                "Skips all Thought_Memory entries, including social memories and mood-related memories.");
+            listing.Label("LillyPawnLoadRecovery.Section.SelectiveSaveDataLoading".Translate());
+            listing.Label("LillyPawnLoadRecovery.Warning.SelectiveSaveDataLoading".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.SkipBattleLogHistoryOnLoad".Translate(), ref skipBattleLogHistoryOnLoad, "LillyPawnLoadRecovery.Tooltip.SkipBattleLogHistoryOnLoad".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.SkipPawnRelationshipsOnLoad".Translate(), ref skipPawnRelationshipsOnLoad, "LillyPawnLoadRecovery.Tooltip.SkipPawnRelationshipsOnLoad".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.SkipPawnMemoriesOnLoad".Translate(), ref skipPawnMemoriesOnLoad, "LillyPawnLoadRecovery.Tooltip.SkipPawnMemoriesOnLoad".Translate());
 
             listing.Gap(8f);
-            listing.Label("Additional recovery");
-            listing.CheckboxLabeled(
-                "Remove social memories whose other Pawn is missing",
-                ref removeInvalidSocialMemories,
-                "Removes only Thought_MemorySocial records that have no resolved other Pawn after loading. Not used when all memories are skipped.");
-            listing.CheckboxLabeled(
-                "Clear stale job think-node links",
-                ref clearMissingThinkNodeLinks,
-                "Clears only the saved job-giver node key when that node no longer exists in the current ThinkTree. It does not delete the job.");
-            listing.CheckboxLabeled(
-                "Repair missing Pawn appearance defaults",
-                ref repairAppearanceDefaults,
-                "Fills a missing body type using the Pawn's gender. Vanilla remains responsible for its normal HairDef and HeadTypeDef fallback.");
-            listing.CheckboxLabeled(
-                "Recreate a missing apparel container",
-                ref repairMissingApparelContainer,
-                "Creates an empty apparel owner only when the tracker has no owner. It cannot recreate apparel objects missing from the save.");
-            listing.CheckboxLabeled(
-                "Refresh Pawn graphics after repairs",
-                ref refreshPawnGraphics,
-                "Marks the Pawn renderer graphics dirty after a recovery change.");
+            listing.Label("LillyPawnLoadRecovery.Section.AdditionalRecovery".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.RemoveInvalidSocialMemories".Translate(), ref removeInvalidSocialMemories, "LillyPawnLoadRecovery.Tooltip.RemoveInvalidSocialMemories".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.ClearMissingThinkNodeLinks".Translate(), ref clearMissingThinkNodeLinks, "LillyPawnLoadRecovery.Tooltip.ClearMissingThinkNodeLinks".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.RepairAppearanceDefaults".Translate(), ref repairAppearanceDefaults, "LillyPawnLoadRecovery.Tooltip.RepairAppearanceDefaults".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.RepairMissingApparelContainer".Translate(), ref repairMissingApparelContainer, "LillyPawnLoadRecovery.Tooltip.RepairMissingApparelContainer".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.RefreshPawnGraphics".Translate(), ref refreshPawnGraphics, "LillyPawnLoadRecovery.Tooltip.RefreshPawnGraphics".Translate());
 
             listing.Gap(8f);
-            listing.Label("Battle log recording");
-            listing.CheckboxLabeled(
-                "Disable recording new battle logs",
-                ref disableBattleLogRecording,
-                "Prevents BattleLog.Add from adding new entries. Existing battle history is preserved unless the skip-history option above is enabled.");
+            listing.Label("LillyPawnLoadRecovery.Section.BattleLogRecording".Translate());
+            listing.CheckboxLabeled("LillyPawnLoadRecovery.Option.DisableBattleLogRecording".Translate(), ref disableBattleLogRecording, "LillyPawnLoadRecovery.Tooltip.DisableBattleLogRecording".Translate());
 
             listing.End();
             Write();

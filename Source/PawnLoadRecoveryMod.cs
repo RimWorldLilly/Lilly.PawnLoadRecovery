@@ -15,7 +15,7 @@ namespace Lilly.PawnLoadRecovery
 
         public override string SettingsCategory()
         {
-            return "Lilly Pawn Load Recovery";
+            return "LillyPawnLoadRecovery.SettingsCategory".Translate();
         }
 
         public override void DoSettingsWindowContents(UnityEngine.Rect inRect)

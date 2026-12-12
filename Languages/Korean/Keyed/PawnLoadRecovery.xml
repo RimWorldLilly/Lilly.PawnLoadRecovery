@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyPawnLoadRecovery.SettingsCategory>폰 로딩 복구</LillyPawnLoadRecovery.SettingsCategory>
+
+  <LillyPawnLoadRecovery.Section.MissingReferenceRecovery>누락 참조 복구</LillyPawnLoadRecovery.Section.MissingReferenceRecovery>
+  <LillyPawnLoadRecovery.Option.IgnoreMissingBattleLogPawnReferences>전투 기록의 누락된 Pawn 참조 무시</LillyPawnLoadRecovery.Option.IgnoreMissingBattleLogPawnReferences>
+  <LillyPawnLoadRecovery.Tooltip.IgnoreMissingBattleLogPawnReferences>모든 BattleLogEntry_* 유형에 적용됩니다. 다른 모드가 추가한 기록도 포함합니다.</LillyPawnLoadRecovery.Tooltip.IgnoreMissingBattleLogPawnReferences>
+  <LillyPawnLoadRecovery.Option.RepairMissingSocialReferences>사회적 기억의 누락된 Pawn 참조를 null로 처리</LillyPawnLoadRecovery.Option.RepairMissingSocialReferences>
+  <LillyPawnLoadRecovery.Tooltip.RepairMissingSocialReferences>Thought_Memory 기록을 불러올 때만 적용됩니다. 다른 Pawn 참조는 변경하지 않습니다.</LillyPawnLoadRecovery.Tooltip.RepairMissingSocialReferences>
+  <LillyPawnLoadRecovery.Option.IgnoreMissingLookTargetThingReferences>LookTargets의 누락된 Thing 참조 무시</LillyPawnLoadRecovery.Option.IgnoreMissingLookTargetThingReferences>
+  <LillyPawnLoadRecovery.Tooltip.IgnoreMissingLookTargetThingReferences>저장된 타깃을 찾을 수 없으면 유효하지 않은 것으로 처리하고, 교차 참조 처리가 끝난 뒤 해당 항목을 제거합니다.</LillyPawnLoadRecovery.Tooltip.IgnoreMissingLookTargetThingReferences>
+
+  <LillyPawnLoadRecovery.Section.SelectiveSaveDataLoading>선택적 세이브 데이터 로딩</LillyPawnLoadRecovery.Section.SelectiveSaveDataLoading>
+  <LillyPawnLoadRecovery.Warning.SelectiveSaveDataLoading>이 옵션은 선택한 데이터를 현재 로딩 과정에서 제외합니다. 제외된 데이터는 다시 복구되지 않으며, 저장하면 세이브 파일에서도 사라집니다. 사용 전에 세이브를 백업하세요.</LillyPawnLoadRecovery.Warning.SelectiveSaveDataLoading>
+  <LillyPawnLoadRecovery.Option.SkipBattleLogHistoryOnLoad>전투 기록을 불러오지 않음</LillyPawnLoadRecovery.Option.SkipBattleLogHistoryOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipBattleLogHistoryOnLoad>BattleLog 기록을 건너뛰고 Pawn의 활성 전투 연결도 정리합니다. 아래에서 기록을 중지하지 않는 한 새 전투 기록은 계속 생성됩니다.</LillyPawnLoadRecovery.Tooltip.SkipBattleLogHistoryOnLoad>
+  <LillyPawnLoadRecovery.Option.SkipPawnRelationshipsOnLoad>Pawn 관계를 불러오지 않음</LillyPawnLoadRecovery.Option.SkipPawnRelationshipsOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipPawnRelationshipsOnLoad>Pawn의 직접·가상 관계, 전역 RelationshipRecords 기록, 임신 접근 방식 연결 및 역방향 관계 캐시를 불러오지 않습니다.</LillyPawnLoadRecovery.Tooltip.SkipPawnRelationshipsOnLoad>
+  <LillyPawnLoadRecovery.Option.SkipPawnMemoriesOnLoad>Pawn 기억을 불러오지 않음</LillyPawnLoadRecovery.Option.SkipPawnMemoriesOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipPawnMemoriesOnLoad>사회적 기억과 기분 관련 기억을 포함한 모든 Thought_Memory 항목을 불러오지 않습니다.</LillyPawnLoadRecovery.Tooltip.SkipPawnMemoriesOnLoad>
+
+  <LillyPawnLoadRecovery.Section.AdditionalRecovery>추가 복구</LillyPawnLoadRecovery.Section.AdditionalRecovery>
+  <LillyPawnLoadRecovery.Option.RemoveInvalidSocialMemories>상대 Pawn이 없는 사회적 기억 제거</LillyPawnLoadRecovery.Option.RemoveInvalidSocialMemories>
+  <LillyPawnLoadRecovery.Tooltip.RemoveInvalidSocialMemories>로딩 후 상대 Pawn이 확인되지 않은 Thought_MemorySocial 기록만 제거합니다. 모든 기억을 건너뛰는 경우에는 적용되지 않습니다.</LillyPawnLoadRecovery.Tooltip.RemoveInvalidSocialMemories>
+  <LillyPawnLoadRecovery.Option.ClearMissingThinkNodeLinks>오래된 작업 think-node 연결 해제</LillyPawnLoadRecovery.Option.ClearMissingThinkNodeLinks>
+  <LillyPawnLoadRecovery.Tooltip.ClearMissingThinkNodeLinks>현재 ThinkTree에 존재하지 않는 저장된 Job giver 노드 키만 지웁니다. 작업 자체는 삭제하지 않습니다.</LillyPawnLoadRecovery.Tooltip.ClearMissingThinkNodeLinks>
+  <LillyPawnLoadRecovery.Option.RepairAppearanceDefaults>누락된 Pawn 외형 기본값 복구</LillyPawnLoadRecovery.Option.RepairAppearanceDefaults>
+  <LillyPawnLoadRecovery.Tooltip.RepairAppearanceDefaults>Pawn의 성별에 맞춰 누락된 체형을 지정합니다. HairDef와 HeadTypeDef는 바닐라의 기본 복구 기능을 그대로 사용합니다.</LillyPawnLoadRecovery.Tooltip.RepairAppearanceDefaults>
+  <LillyPawnLoadRecovery.Option.RepairMissingApparelContainer>누락된 의복 컨테이너 재생성</LillyPawnLoadRecovery.Option.RepairMissingApparelContainer>
+  <LillyPawnLoadRecovery.Tooltip.RepairMissingApparelContainer>트래커에 의복 소유 컨테이너가 없을 때만 빈 컨테이너를 만듭니다. 세이브에서 사라진 의복 아이템을 복원하지는 않습니다.</LillyPawnLoadRecovery.Tooltip.RepairMissingApparelContainer>
+  <LillyPawnLoadRecovery.Option.RefreshPawnGraphics>복구 후 Pawn 그래픽 갱신</LillyPawnLoadRecovery.Option.RefreshPawnGraphics>
+  <LillyPawnLoadRecovery.Tooltip.RefreshPawnGraphics>복구로 변경된 Pawn의 렌더러 그래픽 캐시를 갱신합니다.</LillyPawnLoadRecovery.Tooltip.RefreshPawnGraphics>
+
+  <LillyPawnLoadRecovery.Section.BattleLogRecording>전투 기록 설정</LillyPawnLoadRecovery.Section.BattleLogRecording>
+  <LillyPawnLoadRecovery.Option.DisableBattleLogRecording>새 전투 기록 생성 중지</LillyPawnLoadRecovery.Option.DisableBattleLogRecording>
+  <LillyPawnLoadRecovery.Tooltip.DisableBattleLogRecording>BattleLog.Add를 차단해 새 기록을 추가하지 않습니다. 위의 전투 기록 미로딩 옵션을 켜지 않았다면 기존 기록은 유지됩니다.</LillyPawnLoadRecovery.Tooltip.DisableBattleLogRecording>
+</LanguageData>
