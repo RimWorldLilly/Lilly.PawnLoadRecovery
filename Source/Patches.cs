@@ -145,6 +145,20 @@ namespace Lilly.PawnLoadRecovery
         }
     }
 
+    [HarmonyPatch(typeof(RelationshipRecords), nameof(RelationshipRecords.ExposeData))]
+    internal static class Patch_SkipRelationshipRecordsOnLoad
+    {
+        private static bool Prefix(RelationshipRecords __instance)
+        {
+            if (!RecoveryHelpers.IsLoadingPass ||
+                PawnLoadRecoveryMod.Settings == null ||
+                !PawnLoadRecoveryMod.Settings.skipPawnRelationshipsOnLoad)
+                return true;
+
+            return !RecoveryHelpers.ClearRelationshipRecords(__instance);
+        }
+    }
+
     [HarmonyPatch(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.ExposeData))]
     internal static class Patch_SkipPawnRelationshipsOnLoad
     {
