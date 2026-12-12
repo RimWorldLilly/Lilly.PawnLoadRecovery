@@ -3,11 +3,11 @@
   <name>Lilly Pawn Load Recovery</name>
   <author>Lilly</author>
   <packageId>Lilly.PawnLoadRecovery</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
   <description>
-Safely repairs selected Pawn data after loading: missing social-memory references, stale job think-node links, missing appearance defaults, and an absent apparel container. Refreshes Pawn graphics after repairs.
+Safely repairs selected Pawn and save references, integrates Battle Log Safety, and optionally skips loading battle history, Pawn relationships, or Pawn memories.
   </description>
 </ModMetaData>
