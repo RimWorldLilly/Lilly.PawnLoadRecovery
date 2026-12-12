@@ -8,7 +8,7 @@ RimWorld 1.7 전용 Pawn 및 세이브 데이터 로딩 복구 모드. 기존 **
 
 ## 언어 지원
 
-모드 설정 화면은 게임 언어가 한국어일 때 한국어로 표시된다. 번역 파일은 `Languages/Korean/Keyed/PawnLoadRecovery.xml`에서 관리한다.
+모드 설정 화면은 게임 언어에 따라 한국어 또는 영어로 표시된다. 한국어 번역은 `Languages/Korean/Keyed/PawnLoadRecovery.xml`, 영어 기본 번역은 `Languages/English/Keyed/PawnLoadRecovery.xml`에서 관리한다.
 
 ## 기능
 

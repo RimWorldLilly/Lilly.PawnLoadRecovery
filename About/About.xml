@@ -3,7 +3,7 @@
   <name>Lilly Pawn Load Recovery</name>
   <author>Lilly</author>
   <packageId>Lilly.PawnLoadRecovery</packageId>
-  <modVersion>0.2.20</modVersion>
+  <modVersion>0.2.21</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

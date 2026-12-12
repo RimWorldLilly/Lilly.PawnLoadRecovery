@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyPawnLoadRecovery.SettingsCategory>Lilly Pawn Load Recovery</LillyPawnLoadRecovery.SettingsCategory>
+
+  <LillyPawnLoadRecovery.Section.MissingReferenceRecovery>Missing-reference recovery</LillyPawnLoadRecovery.Section.MissingReferenceRecovery>
+  <LillyPawnLoadRecovery.Option.IgnoreMissingBattleLogPawnReferences>Ignore unresolved Pawn references in BattleLogEntry records</LillyPawnLoadRecovery.Option.IgnoreMissingBattleLogPawnReferences>
+  <LillyPawnLoadRecovery.Tooltip.IgnoreMissingBattleLogPawnReferences>Applies to all BattleLogEntry_* types, including entries added by other mods.</LillyPawnLoadRecovery.Tooltip.IgnoreMissingBattleLogPawnReferences>
+  <LillyPawnLoadRecovery.Option.RepairMissingSocialReferences>Treat missing social-memory Pawn references as null</LillyPawnLoadRecovery.Option.RepairMissingSocialReferences>
+  <LillyPawnLoadRecovery.Tooltip.RepairMissingSocialReferences>Only applies while loading Thought_Memory records. Other Pawn references are not changed.</LillyPawnLoadRecovery.Tooltip.RepairMissingSocialReferences>
+  <LillyPawnLoadRecovery.Option.IgnoreMissingLookTargetThingReferences>Ignore missing Thing references in LookTargets</LillyPawnLoadRecovery.Option.IgnoreMissingLookTargetThingReferences>
+  <LillyPawnLoadRecovery.Tooltip.IgnoreMissingLookTargetThingReferences>Treats missing saved targets as invalid and removes invalid entries after cross-reference resolution.</LillyPawnLoadRecovery.Tooltip.IgnoreMissingLookTargetThingReferences>
+
+  <LillyPawnLoadRecovery.Section.SelectiveSaveDataLoading>Selective save-data loading</LillyPawnLoadRecovery.Section.SelectiveSaveDataLoading>
+  <LillyPawnLoadRecovery.Warning.SelectiveSaveDataLoading>These options discard the selected saved data from the current load. Back up the save first. The discarded data will not return when you save.</LillyPawnLoadRecovery.Warning.SelectiveSaveDataLoading>
+  <LillyPawnLoadRecovery.Option.SkipBattleLogHistoryOnLoad>Do not load battle history</LillyPawnLoadRecovery.Option.SkipBattleLogHistoryOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipBattleLogHistoryOnLoad>Skips BattleLog history and clears Pawn active-battle links. New battle logs can still be recorded unless disabled below.</LillyPawnLoadRecovery.Tooltip.SkipBattleLogHistoryOnLoad>
+  <LillyPawnLoadRecovery.Option.SkipPawnRelationshipsOnLoad>Do not load Pawn relationships</LillyPawnLoadRecovery.Option.SkipPawnRelationshipsOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipPawnRelationshipsOnLoad>Skips Pawn direct and virtual relations, the global RelationshipRecords archive, pregnancy-approach links, and reverse relation caches.</LillyPawnLoadRecovery.Tooltip.SkipPawnRelationshipsOnLoad>
+  <LillyPawnLoadRecovery.Option.SkipPawnMemoriesOnLoad>Do not load Pawn memories</LillyPawnLoadRecovery.Option.SkipPawnMemoriesOnLoad>
+  <LillyPawnLoadRecovery.Tooltip.SkipPawnMemoriesOnLoad>Skips all Thought_Memory entries, including social memories and mood-related memories.</LillyPawnLoadRecovery.Tooltip.SkipPawnMemoriesOnLoad>
+
+  <LillyPawnLoadRecovery.Section.AdditionalRecovery>Additional recovery</LillyPawnLoadRecovery.Section.AdditionalRecovery>
+  <LillyPawnLoadRecovery.Option.RemoveInvalidSocialMemories>Remove social memories whose other Pawn is missing</LillyPawnLoadRecovery.Option.RemoveInvalidSocialMemories>
+  <LillyPawnLoadRecovery.Tooltip.RemoveInvalidSocialMemories>Removes only Thought_MemorySocial records that have no resolved other Pawn after loading. Not used when all memories are skipped.</LillyPawnLoadRecovery.Tooltip.RemoveInvalidSocialMemories>
+  <LillyPawnLoadRecovery.Option.ClearMissingThinkNodeLinks>Clear stale job think-node links</LillyPawnLoadRecovery.Option.ClearMissingThinkNodeLinks>
+  <LillyPawnLoadRecovery.Tooltip.ClearMissingThinkNodeLinks>Clears only the saved job-giver node key when that node no longer exists in the current ThinkTree. It does not delete the job.</LillyPawnLoadRecovery.Tooltip.ClearMissingThinkNodeLinks>
+  <LillyPawnLoadRecovery.Option.RepairAppearanceDefaults>Repair missing Pawn appearance defaults</LillyPawnLoadRecovery.Option.RepairAppearanceDefaults>
+  <LillyPawnLoadRecovery.Tooltip.RepairAppearanceDefaults>Fills a missing body type using the Pawn's gender. Vanilla remains responsible for its normal HairDef and HeadTypeDef fallback.</LillyPawnLoadRecovery.Tooltip.RepairAppearanceDefaults>
+  <LillyPawnLoadRecovery.Option.RepairMissingApparelContainer>Recreate a missing apparel container</LillyPawnLoadRecovery.Option.RepairMissingApparelContainer>
+  <LillyPawnLoadRecovery.Tooltip.RepairMissingApparelContainer>Creates an empty apparel owner only when the tracker has no owner. It cannot recreate apparel objects missing from the save.</LillyPawnLoadRecovery.Tooltip.RepairMissingApparelContainer>
+  <LillyPawnLoadRecovery.Option.RefreshPawnGraphics>Refresh Pawn graphics after repairs</LillyPawnLoadRecovery.Option.RefreshPawnGraphics>
+  <LillyPawnLoadRecovery.Tooltip.RefreshPawnGraphics>Marks the Pawn renderer graphics dirty after a recovery change.</LillyPawnLoadRecovery.Tooltip.RefreshPawnGraphics>
+
+  <LillyPawnLoadRecovery.Section.BattleLogRecording>Battle log recording</LillyPawnLoadRecovery.Section.BattleLogRecording>
+  <LillyPawnLoadRecovery.Option.DisableBattleLogRecording>Disable recording new battle logs</LillyPawnLoadRecovery.Option.DisableBattleLogRecording>
+  <LillyPawnLoadRecovery.Tooltip.DisableBattleLogRecording>Prevents BattleLog.Add from adding new entries. Existing battle history is preserved unless the skip-history option above is enabled.</LillyPawnLoadRecovery.Tooltip.DisableBattleLogRecording>
+</LanguageData>
