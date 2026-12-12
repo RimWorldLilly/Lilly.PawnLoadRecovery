@@ -1,3 +1,10 @@
+0.2.19
+- 통합 작업 마무리: Battle Log Safety의 모든 BattleLogEntry_* 참조 복구와 새 전투로그 기록 중지 기능 포함.
+- 전투기록 미로딩 시 Pawn_RecordsTracker의 활성 전투 참조 정리.
+- Pawn 관계 미로딩을 전역 RelationshipRecords 아카이브까지 확장하고 연애 쿨다운 상태 초기화.
+- Pawn 기억 전체 미로딩 및 LookTargets의 누락 Thing 참조 정리.
+- 선택적 미로딩 옵션은 기본 꺼짐이며, 적용한 뒤 저장하면 해당 데이터가 세이브에서 제거됨.
+
 0.2.0
 - Lilly Battle Log Safety 기능 통합: BattleLogEntry_* 누락 Pawn 참조 처리 및 새 전투로그 기록 중지 옵션.
 - 선택적 전투기록 미로딩 추가. Pawn_RecordsTracker의 활성 Battle 참조도 함께 정리.
