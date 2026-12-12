@@ -79,6 +79,17 @@ namespace Lilly.PawnLoadRecovery
             return true;
         }
 
+        internal static void ExposePreservedRelationSettings(Pawn_RelationsTracker tracker)
+        {
+            // Keep non-relationship flags/settings while omitting the relation collections and
+            // the relative-in-rescue-quest Pawn reference.
+            Scribe_Values.Look(ref tracker.everSeenByPlayer, "everSeenByPlayer", true, false);
+            Scribe_Values.Look(ref tracker.canGetRescuedThought, "canGetRescuedThought", true, false);
+            Scribe_Values.Look(ref tracker.nextMarriageNameChange, "nextMarriageNameChange", MarriageNameChange.NoChange, false);
+            Scribe_Values.Look(ref tracker.hidePawnRelations, "hidePawnRelations", false, false);
+            Scribe_Values.Look(ref tracker.romanceEnableTick, "romanceEnableTick", 0, false);
+        }
+
         internal static bool ClearPawnBattleReference(Pawn_RecordsTracker tracker)
         {
             if (tracker == null || PawnBattleActiveField == null || PawnBattleExitTickField == null)
