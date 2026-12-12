@@ -158,6 +158,7 @@ namespace Lilly.PawnLoadRecovery
             if (!RecoveryHelpers.ClearPawnRelationships(__instance))
                 return true;
 
+            RecoveryHelpers.ExposePreservedRelationSettings(__instance);
             return false;
         }
     }
