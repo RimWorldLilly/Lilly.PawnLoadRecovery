@@ -49,6 +49,11 @@ namespace Lilly.PawnLoadRecovery
                    ClearList<Thought_Memory>(TemporaryMemoriesField, handler);
         }
 
+        internal static bool ClearRelationshipRecords(RelationshipRecords relationshipRecords)
+        {
+            return ClearDictionary<int, RelationshipRecord>(RelationshipRecordsField, relationshipRecords);
+        }
+
         internal static bool ClearPawnRelationships(Pawn_RelationsTracker tracker)
         {
             if (tracker == null ||
@@ -154,6 +159,9 @@ namespace Lilly.PawnLoadRecovery
 
         private static readonly FieldInfo BattleLogBattlesField =
             AccessTools.Field(typeof(BattleLog), "battles");
+
+        private static readonly FieldInfo RelationshipRecordsField =
+            AccessTools.Field(typeof(RelationshipRecords), "records");
 
         private static readonly FieldInfo DirectRelationsField =
             AccessTools.Field(typeof(Pawn_RelationsTracker), "directRelations");
